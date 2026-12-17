@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F1318"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="RH 实时股价悬浮窗"
+            android:textColor="#E8EDF3"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="支持盘前 / 盘中 / 盘后 / 24H 夜盘，无需打开 Robinhood"
+            android:textColor="#7D8896"
+            android:textSize="13sp" />
+
+        <!-- 权限提示卡片 -->
+        <LinearLayout
+            android:id="@+id/permCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_float_card"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:id="@+id/tvPermStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="悬浮窗权限：未开启"
+                android:textColor="#F59E0B"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnGrantPerm"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="前往开启“显示在其他应用上层”权限" />
+        </LinearLayout>
+
+        <!-- 主控开关 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnStartFloat"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="启动悬浮窗" />
+
+            <Button
+                android:id="@+id/btnStopFloat"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:backgroundTint="#334155"
+                android:text="关闭悬浮窗" />
+        </LinearLayout>
+
+        <!-- 股票代码设置 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="当前股票代码"
+            android:textColor="#94A3B8"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etSymbol"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_chip"
+                android:hint="例如 SOXL, NVDA, TSLA"
+                android:inputType="textCapCharacters"
+                android:paddingHorizontal="12dp"
+                android:singleLine="true"
+                android:textColor="#E8EDF3"
+                android:textColorHint="#64748B" />
+
+            <Button
+                android:id="@+id/btnApplySymbol"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
+                android:text="切换" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="常用自选（点击快速切换）"
+            android:textColor="#7D8896"
+            android:textSize="12sp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/mainWatchlistRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <!-- 刷新频率 -->
+        <TextView
+            android:id="@+id/tvIntervalLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="刷新间隔：10 秒"
+            android:textColor="#E8EDF3"
+            android:textSize="13sp" />
+
+        <SeekBar
+            android:id="@+id/seekInterval"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:max="27"
+            android:progress="7" />
+
+        <!-- 透明度 -->
+        <TextView
+            android:id="@+id/tvAlphaLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="悬浮窗透明度：94%"
+            android:textColor="#E8EDF3"
+            android:textSize="13sp" />
+
+        <SeekBar
+            android:id="@+id/seekAlpha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:max="60"
+            android:progress="54" />
+
+        <!-- 开关选项 -->
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchCnColors"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="红涨绿跌（A股配色，关闭则为美股绿涨红跌）"
+            android:textColor="#E8EDF3" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchBidAsk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="显示买一/卖一价（Bid / Ask）"
+            android:textColor="#E8EDF3" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switchBallMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="默认折叠为迷你悬浮球"
+            android:textColor="#E8EDF3" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="使用技巧：\n• 拖动悬浮窗可移动到屏幕任意位置\n• 点击小矩形右上角 ● 可缩成迷你悬浮球，点击悬浮球可展开\n• 点击 ⇄ 可直接在其他 App 上方输入新股票代码或点自选切换"
+            android:textColor="#64748B"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
